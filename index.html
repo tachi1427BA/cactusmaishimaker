@@ -16,6 +16,7 @@ button{margin-top:16px;background:#1a73d9;color:#fff;font-weight:700}
 <label>IDカードのスクショから反映<input type="file" id="ss" accept="image/*"></label>
 <p id="sst" role="status"></p>
 <label>画像<input type="file" id="f" accept="image/*"></label>
+<label>左下の画像（自分で選ぶ）<input type="file" id="f2" accept="image/*"></label>
 <label>画像の大きさ<input type="range" id="z" min="1" max="3" step="0.01" value="1"></label>
 <label>左右の位置<input type="range" id="x" min="0" max="1" step="0.01" value="0.5"></label>
 <label>上下の位置<input type="range" id="y" min="0" max="1" step="0.01" value="0.5"></label>
@@ -56,6 +57,8 @@ text($('msg').value&&'UID: '+$('msg').value,img2?280:44,1010,40,700,'#1b2d4f',im
 document.querySelectorAll('input').forEach(e=>e.addEventListener('input',draw));
 $('f').onchange=()=>{const file=$('f').files[0];if(!file)return;const u=URL.createObjectURL(file),i=new Image;
 i.onload=()=>{img=i;URL.revokeObjectURL(u);draw()};i.onerror=()=>$('st').textContent='この画像は読み込めませんでした。JPGかPNGを選んでください。';i.src=u};
+$('f2').onchange=()=>{const file=$('f2').files[0];if(!file)return;const u=URL.createObjectURL(file),i=new Image;
+i.onload=()=>{img2=i;URL.revokeObjectURL(u);draw()};i.onerror=()=>$('st').textContent='この画像は読み込めませんでした。JPGかPNGを選んでください。';i.src=u};
 $('ss').onchange=()=>{const file=$('ss').files[0];if(!file)return;const u=URL.createObjectURL(file),i=new Image;
 i.onload=async()=>{URL.revokeObjectURL(u);
 const ch=Math.min(i.height*0.925,i.width*0.98/1.876),cw=ch*1.876,cx=(i.width-cw)/2,cy=(i.height-ch)/2,side=ch*0.446;
